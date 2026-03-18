@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "User contact information and inquiry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "User's name" },
+        "phone": { "type": "string", "description": "User's phone number" },
+        "text": { "type": "string", "description": "User's message or inquiry" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the lead was submitted" }
+      },
+      "required": ["phone", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "leads": {
+      "schema": "Lead",
+      "description": "Collection of user leads"
+    }
+  }
+}

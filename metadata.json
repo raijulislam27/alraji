@@ -1,0 +1,5 @@
+{
+  "name": "Al Razi AI Admission Specialist",
+  "description": "AI-powered admission assistant for Al Razi Computer Training Institute, featuring Nusrat, your friendly guide to computer skills and career opportunities.",
+  "requestFramePermissions": ["microphone"]
+}

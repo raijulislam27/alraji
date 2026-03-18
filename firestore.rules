@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: leads
+    // Document ID: auto-generated
+    // Fields:
+    //   - name: string (optional)
+    //   - phone: string (required)
+    //   - text: string (required)
+    //   - timestamp: timestamp (required)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.email == "raijulislam27@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['phone', 'text', 'timestamp']) &&
+             data.phone is string && data.phone.size() > 0 && data.phone.size() < 20 &&
+             data.text is string && data.text.size() > 0 && data.text.size() < 1000 &&
+             data.timestamp is timestamp &&
+             (!('name' in data) || (data.name is string && data.name.size() < 100));
+    }
+
+    match /leads/{leadId} {
+      // Anyone can create a lead
+      allow create: if isValidLead(request.resource.data);
+      
+      // Only admins can read or delete leads
+      allow read, delete: if isAdmin();
+      
+      // No updates allowed for leads once submitted
+      allow update: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
